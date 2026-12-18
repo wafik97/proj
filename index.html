@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مساعد المعلم الذكي</title>
+<meta name="claude:search" content="أداة عربية للمعلمين تحوّل إجابات نموذج من سبع خطوات إلى برومبت احترافي جاهز للنسخ إلى ChatGPT لإنشاء ورقة عمل. تعمل بالكامل في المتصفح دون أي اتصال بالذكاء الاصطناعي. تشبه مولّدات البرومبت وقوالب أوراق العمل.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fb;--card:#fff;--ink:#14283d;--mut:#586a7e;--pri:#1f5fa8;--onpri:#fff;--soft:#e4eefa;--acc:#f2b632;--line:#d3dfec;--err:#b3261e;--ok:#17744a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a29;--card:#152638;--ink:#e8f0f8;--mut:#9cb0c5;--pri:#7db4f2;--onpri:#0e1a29;--soft:#1c3550;--line:#2b435d;--err:#ff8f86;--ok:#6fd5a0}}
+:root[data-theme="dark"]{--bg:#0e1a29;--card:#152638;--ink:#e8f0f8;--mut:#9cb0c5;--pri:#7db4f2;--onpri:#0e1a29;--soft:#1c3550;--line:#2b435d;--err:#ff8f86;--ok:#6fd5a0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.75;font-size:17px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--pri)}
+.brand i{width:34px;height:34px;border-radius:9px;background:var(--pri);display:grid;place-items:center;color:var(--onpri);font-style:normal}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:36px 0}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.45;margin:0 0 14px;font-weight:800}
+.hero p{color:var(--mut);margin:0 0 24px;max-width:46ch}
+.hero svg{width:100%;height:auto}
+.btn{font:inherit;font-weight:600;border:1.5px solid var(--pri);background:transparent;color:var(--pri);padding:10px 20px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.p{background:var(--pri);color:var(--onpri)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;margin:18px 0 8px}
+.steps button{flex:1;height:8px;border:0;border-radius:6px;background:var(--line);cursor:pointer;padding:0}
+.steps button.on{background:var(--acc)}.steps button.done{background:var(--pri)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:24px}.card>p{margin:0 0 18px;color:var(--mut)}
+.fld{margin:0 0 20px}
+.fld>label,.fld>.lb{display:block;font-weight:600;margin-bottom:6px}
+.rq{color:var(--err)}
+.hint{margin:-2px 0 8px;color:var(--mut);font-size:15px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:7px;accent-color:var(--pri)}
+.opt small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.opt:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.inline{display:flex;gap:8px;flex-wrap:wrap}.inline .opt{flex:1;min-width:120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:20px;padding:2px 6px 2px 12px}
+.chip button{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.add{display:flex;gap:8px}
+.cnt{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin-bottom:6px}
+.sum{font-weight:600;margin-top:6px}.sum.ok{color:var(--ok)}.sum.no{color:var(--err)}
+.err{border:1.5px solid var(--err);color:var(--err);border-radius:12px;padding:10px 16px;margin:14px 0}
+.err ul{margin:4px 0 0;padding-inline-start:20px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.sub{margin:0 0 20px;padding:14px;border-radius:12px;background:var(--soft)}
+#pr{min-height:420px;direction:rtl;text-align:right;font-size:15px;line-height:1.8;white-space:pre-wrap}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:300px;margin:auto}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const AI="دع الذكاء الاصطناعي يقرر",YN=["نعم","لا",AI],KEY="teacher_prompt_ws_v1";
+const $=s=>document.querySelector(s),esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const QT=["اختيار من متعدد","صح أو خطأ","أكمل الفراغ","إجابة قصيرة","إجابة مفتوحة وموسعة","توصيل المصطلحات بالتعريفات","ترتيب الأحداث أو الخطوات","تحليل نص","تحليل رسم بياني أو جدول","تحليل صورة","حل المشكلات","التفكير النقدي","أسئلة الاستنتاج","المقارنة","أسئلة مبنية على سيناريو واقعي"];
+const BL=[["التذكر","استرجاع المعلومات والحقائق"],["الفهم","شرح الأفكار والمفاهيم بكلمات الطالب"],["التطبيق","استخدام المعرفة في مواقف جديدة"],["التحليل","اكتشاف العلاقات والمقارنة وتحليل المعلومات"],["التقييم","إصدار أحكام وتبريرها"],["الإبداع","إنتاج أفكار أو حلول جديدة"]];
+const f=(k,l,t,x)=>Object.assign({k,l,t},x||{}),yn=(k,l,h)=>f(k,l,"r",{o:YN,h});
+const hasT=t=>s=>(s.types||[]).includes(t);
+const SUBJ=["العلوم","الرياضيات","اللغة العربية","اللغة العبرية","اللغة الإنجليزية","التاريخ","الجغرافيا","الفيزياء","الكيمياء","الأحياء","مواد أخرى"];
+const diffNo=s=>s.homog=="لا، توجد فروق واضحة",CG="اترك الاختيار لـ ChatGPT",ORG=["جميع الأسئلة متتابعة دون تقسيم إلى أقسام","تقسيم الأسئلة حسب نوع السؤال","تقسيم الأسئلة حسب الموضوع أو المهارة","تقسيم الأسئلة حسب مستوى الصعوبة","تقسيم مخصص يحدده المعلم","دع ChatGPT يختار التنظيم الأنسب"],dShow=s=>!(s.dImp||"").startsWith("ليس مهماً"),hasIn=w=>s=>(s.introMode||"").includes(w);
+/* أداة واحدة الآن؛ يمكن إضافة أدوات أخرى لاحقاً إلى TOOLS بنفس البنية */
+const WORKSHEET={id:"worksheet",name:"ورقة عمل",steps:[
+{t:"معلومات أساسية",d:"نبدأ بالتعرف على المادة والصف.",f:[
+f("subject","المادة الدراسية","s",{o:SUBJ,req:1}),
+f("subjectOther","اكتب اسم المادة","x",{req:1,show:s=>s.subject=="مواد أخرى"}),
+f("grade","الصف الدراسي","x",{req:1,ph:"مثال: الصف الثامن"}),
+f("age","الفئة العمرية","x",{ph:"مثال: 13 إلى 14 سنة"}),
+f("wsLang","لغة ورقة العمل","s",{o:["العربية","العبرية","الإنجليزية","لغة أخرى"],req:1,h:"الموقع بالعربية دائماً، أما ورقة العمل فتُكتب باللغة التي تختارها هنا."}),
+f("wsLangOther","اكتب اللغة","x",{req:1,show:s=>s.wsLang=="لغة أخرى"}),
+f("time","الوقت المتوقع لحل ورقة العمل","x",{ph:"مثال: 30 دقيقة"}),
+f("level","المستوى العام للطلاب","s",{o:["مبتدئ","متوسط","متقدم","مستويات متنوعة"]})]},
+{t:"موضوع الدرس والمحتوى",d:"كلما كان وصفك أدق، كانت الورقة أقرب لما درّسته.",f:[
+f("topic","ما الموضوع المحدد الذي تريد أن تتناوله ورقة العمل؟","x",{req:1,ph:"مثال: البناء الضوئي"}),
+f("detail","اشرح الموضوع بالتفصيل","a",{ph:"ما الذي شرحته للطلاب؟ ما الأفكار الرئيسية؟"}),
+f("concepts","المفاهيم الأساسية التي يجب أن تتناولها الورقة","l",{ph:"اكتب مفهوماً ثم اضغط إضافة",add:"إضافة مفهوم"}),
+f("terms","المصطلحات الأساسية التي يجب أن تظهر في الورقة","l",{ph:"اكتب مصطلحاً ثم اضغط إضافة",add:"إضافة مصطلح"}),
+f("focus","معلومات محددة تريد التركيز عليها","a"),
+f("avoid","معلومات أو موضوعات لا تريد التطرق إليها","a"),
+f("source","المحتوى التعليمي الذي يجب أن يستند إليه ChatGPT","a",{h:"صف المادة التي درّستها، أو الصق ملخص الدرس هنا."})]},
+{t:"المعرفة السابقة للطلاب",d:"لنضمن أن الورقة لا تسأل عمّا لم يتعلمه الطلاب.",f:[
+f("prior","المواضيع التي درسها الطلاب سابقاً وترتبط بالموضوع الحالي","a"),
+f("mastered","المفاهيم التي يتقنها الطلاب بالفعل","a"),
+f("confused","مفاهيم يخلط الطلاب بينها","a"),
+f("misc","أخطاء شائعة أو تصورات خاطئة تريد أن تعالجها الورقة","a"),
+f("purpose","ما الهدف من ورقة العمل؟","m",{o:["مراجعة مادة سابقة","التدريب على موضوع تم تدريسه","التعرف على موضوع جديد","تطبيق المعرفة","تقييم فهم الطلاب","التعمق والإثراء",AI],h:"يمكنك اختيار أكثر من إجابة."})]},
+{t:"الأهداف التعليمية",d:"اختر مستويات التفكير التي تريد تنميتها (تصنيف بلوم).",f:[
+f("bloom","مستويات التفكير المستهدفة","m",{o:BL,h:"يمكنك اختيار أكثر من مستوى."}),
+f("otherGoals","هل توجد أهداف تعليمية أخرى تريد تحقيقها؟","a")]},
+{t:"الأسئلة والصعوبة",d:"حدّد عدد الأسئلة وأنواعها ومستوى صعوبتها.",f:[
+f("total","كم سؤالاً تريد في ورقة العمل؟","n",{req:1}),
+f("types","أنواع الأسئلة","m",{o:QT,h:"اختر نوعاً أو أكثر، ثم وزّع العدد عليها."}),
+f("counts","عدد الأسئلة لكل نوع","c",{show:s=>(s.types||[]).length>0}),
+f("mcqN","كم خياراً تريد لكل سؤال اختيار من متعدد؟","s",{o:["3","4","5",AI],show:hasT("اختيار من متعدد")}),
+f("mcqOne","هل تريد إجابة صحيحة واحدة فقط؟","r",{o:YN,show:hasT("اختيار من متعدد")}),
+f("mcqDis","هل تريد خيارات خاطئة منطقية؟","r",{o:YN,show:hasT("اختيار من متعدد")}),
+f("txtSrc","تحليل النص: من يوفّر النص؟","r",{o:["سأقدم النص بنفسي","أريد أن ينشئ ChatGPT النص"],show:hasT("تحليل نص")}),
+f("txtLen","ما طول النص؟","s",{o:["قصير","متوسط","طويل",AI],show:hasT("تحليل نص")}),
+f("txtLvl","ما مستوى صعوبة النص؟","s",{o:["سهل","متوسط","صعب",AI],show:hasT("تحليل نص")}),
+f("chSrc","الرسم البياني أو الجدول: من يوفّر البيانات؟","r",{o:["سأقدم البيانات بنفسي","أريد بيانات تعليمية افتراضية"],show:hasT("تحليل رسم بياني أو جدول")}),
+f("chType","ما نوع الرسم المطلوب؟","s",{o:["أعمدة","خطوط","دائري","جدول",AI],show:hasT("تحليل رسم بياني أو جدول")}),
+f("imgSrc","تحليل الصورة: من يوفّر الصورة؟","r",{o:["سأرفق الصورة بنفسي","أريد وصفاً نصياً لصورة افتراضية"],show:hasT("تحليل صورة")}),
+f("scn","من أين يأتي السيناريو الواقعي؟","s",{o:["الحياة اليومية","البيئة العلمية","موقف مرتبط بالموضوع",AI],show:hasT("أسئلة مبنية على سيناريو واقعي")}),
+f("diff","مستوى الصعوبة","s",{o:["سهل","متوسط","صعب","متدرج من السهل إلى الصعب","توزيع مخصص"]}),
+f("dc","توزيع الصعوبة المخصص","d",{show:s=>s.diff=="توزيع مخصص"}),
+f("showDiff","هل تريد إظهار مستوى صعوبة السؤال للطلاب؟","r",{o:["لا، لا تظهر مستويات الصعوبة","نعم، أظهر مستويات الصعوبة"],h:"الافتراضي: لا. يبقى مستوى الصعوبة جزءاً من تصميم الأسئلة لكنه لا يظهر في ورقة الطالب."}),
+f("think","مستويات التفكير المطلوبة في الأسئلة","m",{o:BL.map(b=>b[0]),h:"إن تركتها فارغة سنعتمد الأهداف التي اخترتها في الخطوة السابقة."}),
+f("qNotes","تعليمات إضافية حول صياغة الأسئلة","a")]},
+{t:"الفروق الفردية",d:"لتناسب الورقة مستويات مختلفة من الطلاب.",f:[
+f("homog","هل مستويات الطلاب متجانسة؟","r",{o:["نعم","لا، توجد فروق واضحة"]}),
+f("tiers","هل تريد مستويات مختلفة من الأسئلة؟","r",{o:["لا","نعم، مستوى أساسي ومتوسط ومتقدم"],show:diffNo}),
+yn("hints","هل تريد تلميحات تساعد الطلاب الذين يواجهون صعوبة؟"),
+yn("enrich","هل تريد أسئلة إثرائية للطلاب المتقدمين؟"),
+yn("split","هل تريد تقسيم الورقة إلى مستويات؟"),
+f("needs","احتياجات تعليمية أو تحديات إضافية يجب مراعاتها","a"),
+f("dNotes","ملاحظات","a")]},
+{t:"تنظيم الورقة والأسئلة الخاصة",d:"حدّد كيف تُقسَّم الأسئلة، وأضف أسئلتك الخاصة وشرحك التمهيدي.",f:[
+f("org","طريقة تنظيم الأسئلة","s",{o:ORG,h:"العدد الذي حددته لكل نوع هو عدد أسئلة ذلك النوع في الورقة كلها وليس في كل قسم."}),
+f("secs","أقسام الورقة","g",{show:s=>s.org==ORG[4],h:"حدّد عنوان كل قسم ونوع أسئلته وعددها. يجب أن يساوي المجموع العدد الإجمالي."}),
+f("qs","أسئلة وتعليمات خاصة من المعلم","q",{h:"اكتب أسئلة تريد ظهورها في الورقة. تُحتسب ضمن العدد الإجمالي للأسئلة."}),
+f("qpos","أين تريد وضع هذه الأسئلة؟","s",{o:["بداية الورقة","بين الأقسام","نهاية الورقة","دع ChatGPT يختار المكان المناسب"],show:s=>(s.qs||[]).length>0}),
+f("introMode","هل تريد إضافة شرح قبل الأسئلة؟","r",{o:["لا","نعم، أريد كتابة الشرح بنفسي","نعم، أريد تقديم نقاط أساسية ويقوم ChatGPT بتحويلها إلى شرح منظم"]}),
+f("introText","اكتب الشرح كاملاً","a",{show:hasIn("بنفسي")}),
+f("introEdit","هل يمكن لـ ChatGPT تحسين تنظيم الشرح ولغته؟","r",{o:["لا، حافظ على نصي كما هو","نعم، حسّن التنظيم واللغة فقط"],show:hasIn("بنفسي")}),
+f("introPts","النقاط الأساسية للشرح","l",{ph:"اكتب نقطة ثم اضغط إضافة",add:"إضافة نقطة",show:hasIn("نقاط")}),
+f("introPos","مكان الشرح","s",{o:["قبل جميع الأسئلة","في بداية كل قسم","قبل أسئلة محددة"],show:s=>(s.introMode||"").startsWith("نعم")}),
+f("introWhich","حدّد الأسئلة أو الأقسام","x",{show:s=>s.introPos=="قبل أسئلة محددة"})]},
+{t:"شكل الورقة النهائية",d:"آخر خطوة: كيف تريد أن تبدو الورقة وما الذي تتضمنه.",f:[
+yn("title","هل تريد عنواناً مناسباً للورقة؟"),yn("instr","هل تريد تعليمات واضحة للطلاب؟"),yn("nameDate","هل تريد مكاناً لكتابة اسم الطالب والتاريخ؟"),yn("space","هل تريد مساحات فارغة للإجابة؟"),yn("tables","هل تريد جداول؟"),yn("visuals","هل تريد رسومات أو مخططات؟"),yn("scen","هل تريد سيناريوهات واقعية؟"),yn("print","هل تريد تنسيقاً مناسباً للطباعة؟"),
+f("output","ماذا تريد أن يتضمن الناتج؟","r",{o:["ورقة العمل فقط","ورقة العمل مع الإجابات","ورقة العمل مع الإجابات والتفسيرات"]}),
+f("sepAns","هل تريد الإجابات في صفحة منفصلة؟","r",{o:YN,show:s=>s.output&&s.output!="ورقة العمل فقط"}),f("expl","هل تريد تفسيراً لكل إجابة؟","r",{o:YN,show:s=>s.output=="ورقة العمل مع الإجابات"}),
+f("outMode","كيف تريد الحصول على ورقة العمل؟","r",{o:["الأسئلة فقط","ورقة عمل كاملة","إنشاء ملف جاهز للتنزيل (Word)"],h:"الموقع لا ينشئ الملف؛ ChatGPT هو من ينشئه بعد أن تلصق البرومبت."}),
+f("spMode","كيف تريد تخصيص أماكن الإجابة؟","s",{o:["مساحة صغيرة للأسئلة ذات الإجابات القصيرة","مساحة متوسطة للأسئلة التي تحتاج إلى تفسير","مساحة كبيرة للأسئلة المفتوحة والاستنتاج والتحليل","مساحة يحددها ChatGPT بحسب طبيعة السؤال","تحديد المساحة بشكل موحد لجميع الأسئلة"]}),
+f("spLines","عدد الأسطر أو حجم المساحة الموحدة","x",{ph:"مثال: 4 أسطر",show:s=>s.spMode=="تحديد المساحة بشكل موحد لجميع الأسئلة"}),
+f("spAuto","هل تريد أن يحدد ChatGPT مساحة الإجابة تلقائياً بحسب نوع السؤال؟","r",{o:["نعم","لا"],h:"الافتراضي: نعم."}),
+f("dImp","ما مدى أهمية التصميم بالنسبة لك؟","s",{o:["ليس مهماً، الأهم هو جودة الأسئلة والمحتوى","تصميم بسيط ومنظم","تصميم احترافي وجذاب","أريد تحكماً كاملاً في تفاصيل التصميم"]}),
+f("font","نوع الخط","s",{o:[CG,"Arial","Calibri","Times New Roman","Cairo","خط آخر"],show:dShow}),
+f("fontOther","اسم الخط","x",{show:s=>dShow(s)&&s.font=="خط آخر"}),
+f("size","حجم الخط","s",{o:["صغير","متوسط","كبير","كبير جداً","حجم مخصص"],show:dShow}),
+f("sizeOther","الحجم بالنقاط (pt)","n",{show:s=>dShow(s)&&s.size=="حجم مخصص"}),
+f("color","لون الخط","s",{o:["أسود","أزرق داكن","لون مخصص",CG],show:dShow}),
+f("colorOther","اللون","x",{show:s=>dShow(s)&&s.color=="لون مخصص"}),
+f("style","أسلوب الصفحة","s",{o:["رسمي وبسيط","أكاديمي","ملون وجذاب للأطفال","عصري ونظيف","أبيض وأسود مناسب للطباعة","تصميم مخصص"],show:dShow}),
+f("styleOther","صف التصميم","x",{show:s=>dShow(s)&&s.style=="تصميم مخصص"}),
+f("layout","تخطيط الصفحة","s",{o:["A4 عمودي","A4 أفقي",CG],show:dShow}),
+f("extra","هل هناك شيء آخر تريد أن يعرفه ChatGPT قبل إعداد الورقة؟","a")]}
+]};
+(()=>{WORKSHEET.steps[5].f.forEach(x=>{if(["hints","enrich","split","needs"].includes(x.k))x.show=diffNo})})();
+const TOOLS=[WORKSHEET],T=TOOLS[0],STEPS=T.steps;
+let S={},step=0,view="home",ERR=[],PR="",DL=null,saved=false;
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.S&&Object.keys(d.S).length){S=d.S;step=d.step||0;saved=true}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,step}))}catch(e){}};
+const sumG=()=>(S.secs||[]).reduce((a,x)=>a+(+x.n||0),0),sumC=()=>(S.types||[]).reduce((a,t)=>a+(+((S.counts||{})[t])||0),0),sumD=()=>["e","m","h"].reduce((a,k)=>a+(+((S.dc||{})[k])||0),0);
+function fld(x){if(x.show&&!x.show(S))return"";const v=S[x.k],bad=ERR.includes(x.k)?" bad":"",id="f_"+x.k;let h="";
+if(x.t=="s")h=`<select id="${id}" data-k="${x.k}"><option value="">اختر…</option>${x.o.map(o=>`<option${v==o?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+else if(x.t=="x")h=`<input type="text" id="${id}" data-k="${x.k}" value="${esc(v)}" placeholder="${esc(x.ph||"")}">`;
+else if(x.t=="n")h=`<input type="number" min="1" id="${id}" data-k="${x.k}" value="${esc(v)}" placeholder="مثال: 15">`;
+else if(x.t=="a")h=`<textarea id="${id}" data-k="${x.k}" placeholder="${esc(x.ph||"")}">${esc(v)}</textarea>`;
+else if(x.t=="l"){const a=S[x.k]||[];h=`<div class="chips">${a.map((c,i)=>`<span class="chip">${esc(c)}<button type="button" data-a="del" data-k="${x.k}" data-i="${i}" aria-label="حذف ${esc(c)}">×</button></span>`).join("")}</div><div class="add"><input type="text" id="${id}" data-li="${x.k}" placeholder="${esc(x.ph)}"><button type="button" class="btn" data-a="add" data-k="${x.k}">${x.add}</button></div>`}
+else if(x.t=="m")h=`<div class="opts">${x.o.map(o=>{const n=Array.isArray(o)?o[0]:o,d=Array.isArray(o)?o[1]:"";return`<label class="opt"><input type="checkbox" data-m="${x.k}" value="${esc(n)}"${(v||[]).includes(n)?" checked":""}><span>${esc(n)}${d?`<small>${esc(d)}</small>`:""}</span></label>`}).join("")}</div>`;
+else if(x.t=="r")h=`<div class="inline">${x.o.map(o=>`<label class="opt"><input type="radio" name="${x.k}" data-r="${x.k}" value="${esc(o)}"${v==o?" checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+else if(x.t=="c"){h=`<div class="sub">`+S.types.map(t=>`<div class="cnt"><span>${esc(t)}</span><input type="number" min="0" data-c="${esc(t)}" value="${esc((S.counts||{})[t])}" aria-label="عدد أسئلة ${esc(t)}"></div>`).join("")+`<div class="sum" id="sumC"></div></div>`}
+else if(x.t=="d"){h=`<div class="sub">`+[["e","سهلة"],["m","متوسطة"],["h","صعبة"]].map(([k,l])=>`<div class="cnt"><span>أسئلة ${l}</span><input type="number" min="0" data-d="${k}" value="${esc((S.dc||{})[k])}"></div>`).join("")+`<div class="sum" id="sumD"></div></div>`}
+if(x.t=="q"){h=(S.qs||[]).map((q,i)=>`<div class="sub"><textarea data-qi="${i}" data-qf="t" aria-label="السؤال ${i+1}" placeholder="اكتب سؤالك هنا">${esc(q.t)}</textarea><div class="row" style="margin-top:8px"><select data-qi="${i}" data-qf="m" aria-label="طريقة صياغة السؤال"><option value="asis">استخدم السؤال كما كتبته تماماً</option><option value="improve"${q.m=="improve"?" selected":""}>حسّن صياغة السؤال دون تغيير معناه</option></select><button type="button" class="btn" data-a="qup" data-i="${i}" aria-label="نقل لأعلى">↑</button><button type="button" class="btn" data-a="qdn" data-i="${i}" aria-label="نقل لأسفل">↓</button><button type="button" class="btn" data-a="qdel" data-i="${i}">حذف</button></div></div>`).join("")+`<button type="button" class="btn" data-a="qadd">إضافة سؤال</button>`}
+if(x.t=="g"){h=(S.secs||[]).map((g,i)=>`<div class="sub"><input type="text" data-si="${i}" data-sf="t" value="${esc(g.t)}" placeholder="عنوان القسم" aria-label="عنوان القسم ${i+1}"><div class="cnt" style="grid-template-columns:1fr 90px 90px;margin-top:8px"><select data-si="${i}" data-sf="ty" aria-label="نوع الأسئلة"><option value="">أنواع مختلفة</option>${QT.map(o=>`<option${g.ty==o?" selected":""}>${esc(o)}</option>`).join("")}</select><input type="number" min="0" data-si="${i}" data-sf="n" value="${esc(g.n)}" aria-label="عدد الأسئلة"><button type="button" class="btn" data-a="sdel" data-i="${i}">حذف</button></div></div>`).join("")+`<button type="button" class="btn" data-a="sadd">إضافة قسم</button><div class="sum" id="sumG"></div>`}
+const lb=x.t=="q"||x.t=="g"||x.t=="m"||x.t=="r"||x.t=="c"||x.t=="d"||x.t=="l";
+return`<div class="fld${bad}">${lb?`<span class="lb">${x.l}${x.req?' <b class="rq">*</b>':""}</span>`:`<label for="${id}">${x.l}${x.req?' <b class="rq">*</b>':""}</label>`}${x.h?`<p class="hint">${x.h}</p>`:""}${h}</div>`}
+function home(){return`<div class="brand"><i aria-hidden="true">✎</i>مساعد المعلم الذكي</div>
+<section class="hero"><div><h1>حوّل أفكارك التعليمية إلى أوراق عمل احترافية باستخدام الذكاء الاصطناعي.</h1>
+<p>أجب عن مجموعة من الأسئلة حول الدرس وطلابك، وسنحوّل إجاباتك إلى برومبت احترافي جاهز للنسخ إلى ChatGPT لإنشاء ورقة عمل تناسب احتياجاتك التعليمية.</p>
+<div class="row"><button class="btn p" data-a="start">ابدأ إنشاء ورقة عمل</button>${saved?`<button class="btn" data-a="resume">أكمل من حيث توقفت</button>`:""}</div></div>
+<svg viewBox="0 0 260 230" role="img" aria-label="ورقة عمل تتحول إلى رسالة في محادثة"><rect x="40" y="14" width="150" height="190" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="58" y="36" width="70" height="10" rx="5" fill="var(--pri)"/><g fill="var(--line)"><rect x="58" y="64" width="114" height="8" rx="4"/><rect x="58" y="84" width="96" height="8" rx="4"/><rect x="58" y="104" width="114" height="8" rx="4"/><rect x="58" y="124" width="80" height="8" rx="4"/></g><circle cx="66" cy="158" r="7" fill="none" stroke="var(--pri)" stroke-width="2"/><circle cx="66" cy="180" r="7" fill="var(--soft)" stroke="var(--pri)" stroke-width="2"/><rect x="82" y="154" width="70" height="8" rx="4" fill="var(--line)"/><rect x="82" y="176" width="54" height="8" rx="4" fill="var(--line)"/><path d="M178 196l54-120 14 6-54 120-20 8z" fill="var(--acc)"/><path d="M178 196l-2 14 14-8z" fill="var(--ink)"/></svg></section>`}
+function form(){const s=STEPS[step];return`<div class="brand"><i aria-hidden="true">✎</i>مساعد المعلم الذكي</div>
+<div class="steps" role="tablist" aria-label="خطوات النموذج">${STEPS.map((_,i)=>`<button data-a="go" data-i="${i}" class="${i==step?"on":i<step?"done":""}" aria-label="الخطوة ${i+1}: ${STEPS[i].t}"></button>`).join("")}</div>
+<div class="meta"><span>الخطوة ${step+1} من ${STEPS.length}</span><span>تُحفظ إجاباتك تلقائياً</span></div>
+${ERR.length?`<div class="err" role="alert">يرجى استكمال ما يلي:<ul>${window.__msgs.map(m=>`<li>${m}</li>`).join("")}</ul></div>`:""}
+<div class="card"><h2>${s.t}</h2><p>${s.d}</p>${s.f.map(fld).join("")}</div>
+<div class="nav"><button class="btn" data-a="prev">${step?"السابق":"الرئيسية"}</button>${step<STEPS.length-1?`<button class="btn p" data-a="next">التالي</button>`:`<button class="btn p" data-a="gen">إنشاء البرومبت</button>`}</div>`}
+function result(){return`<div class="brand"><i aria-hidden="true">✎</i>مساعد المعلم الذكي</div>
+<div class="card"><h2>برومبتك جاهز!</h2><p>لقد حولنا إجاباتك إلى تعليمات احترافية يمكنك استخدامها في ChatGPT لإنشاء ورقة العمل المطلوبة.</p>
+<textarea id="pr" readonly aria-label="البرومبت الكامل">${esc(PR)}</textarea>
+<div class="row" style="margin-top:14px"><button class="btn p" data-a="copy">نسخ البرومبت</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://chatgpt.com/" target="_blank" rel="noopener">فتح ChatGPT</a><button class="btn" data-a="dl">تنزيل TXT</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" data-a="edit">تعديل الإجابات</button><button class="btn" data-a="new" id="newb">إنشاء برومبت جديد</button></div>
+<p class="hint" style="margin-top:14px">الخطوات: انسخ البرومبت، افتح ChatGPT، الصقه وأرسله، وسيُعدّ لك ورقة العمل.</p></div>`}
+function render(){$("#app").innerHTML=view=="home"?home():view=="form"?form():result();sums()}
+function sums(){const c=$("#sumC"),d=$("#sumD"),g=$("#sumG"),t=+S.total||0;if(g){const n=sumG();g.textContent=`المجموع: ${n} من ${t||"؟"}`;g.className="sum "+(t&&n==t?"ok":"no")}
+if(c){const n=sumC();c.textContent=`المجموع: ${n} من ${t||"؟"}`;c.className="sum "+(t&&n==t?"ok":"no")}
+if(d){const n=sumD();d.textContent=`المجموع: ${n} من ${t||"؟"}`;d.className="sum "+(t&&n==t?"ok":"no")}}
+const draw=()=>{const y=scrollY;render();scrollTo(0,y)},go=()=>{render();scrollTo(0,0)};
+function validate(i){const m=[];ERR=[];STEPS[i].f.forEach(x=>{if(x.req&&(!x.show||x.show(S))&&!String(S[x.k]==null?"":S[x.k]).trim()){ERR.push(x.k);m.push(`املأ حقل «${x.l}»`)}else if(x.k=="total"&&S.total&&+S.total<1){ERR.push("total");m.push("عدد الأسئلة يجب أن يكون 1 أو أكثر")}});
+if(i==4&&+S.total>0){if((S.types||[]).length&&sumC()!=+S.total){ERR.push("counts");m.push(`مجموع أسئلة الأنواع (${sumC()}) لا يساوي العدد الإجمالي (${S.total})`)}
+if(S.diff=="توزيع مخصص"&&sumD()!=+S.total){ERR.push("dc");m.push(`مجموع أسئلة مستويات الصعوبة (${sumD()}) لا يساوي العدد الإجمالي (${S.total})`)}}
+if(i==6&&S.org==ORG[4]){const g=S.secs||[];if(!g.length){ERR.push("secs");m.push("أضف قسماً واحداً على الأقل أو غيّر طريقة تنظيم الأسئلة")}else if(+S.total>0&&sumG()!=+S.total){ERR.push("secs");m.push(`مجموع أسئلة الأقسام (${sumG()}) لا يساوي العدد الإجمالي (${S.total})`)}}
+window.__msgs=m;return m.length==0}
+function toast(m){const t=$("#toast");t.textContent=m;t.className="show";clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="",3200)}
+function build(){const ai=v=>v==AI?"اترك القرار لك كخبير تربوي دون اختراع حقائق عن الطلاب":v,
+L=(a,b)=>{b=Array.isArray(b)?b.map(ai).join("، "):ai(b);return b&&String(b).trim()?`- ${a}: ${String(b).trim()}`:null},
+subj=S.subject=="مواد أخرى"?S.subjectOther:S.subject,lang=S.wsLang=="لغة أخرى"?S.wsLangOther:S.wsLang,types=S.types||[],c=S.counts||{},dc=S.dc||{};let n=0;
+const sec=(t,a)=>{a=a.filter(Boolean);return a.length?`## ${++n}. ${t}\n${a.join("\n")}`:null};
+const typeLine=t=>{const q=c[t];let l=q?`- ${q} ${q==1?"سؤال":"أسئلة"} من نوع «${t}»`:`- أسئلة من نوع «${t}»`;const x=[];
+if(t=="اختيار من متعدد"){if(S.mcqN)x.push(S.mcqN==AI?"عدد الخيارات يحدده ChatGPT":`${S.mcqN} خيارات لكل سؤال`);if(S.mcqOne)x.push(S.mcqOne=="نعم"?"إجابة صحيحة واحدة فقط":S.mcqOne=="لا"?"يجوز أكثر من إجابة صحيحة":"قرّر أنت عدد الإجابات الصحيحة");if(S.mcqDis)x.push(S.mcqDis=="نعم"?"الخيارات الخاطئة منطقية ومبنية على أخطاء شائعة":S.mcqDis=="لا"?"لا حاجة لخيارات خاطئة مصممة بعناية":"قرّر نوع الخيارات الخاطئة")}
+if(t=="تحليل نص"){x.push(S.txtSrc=="سأقدم النص بنفسي"?"المعلم سيقدم النص بنفسه؛ اطلبه مني قبل إعداد هذه الأسئلة إن لم يكن مرفقاً":"أنشئ أنت نصاً مناسباً");if(S.txtLen)x.push("طول النص: "+ai(S.txtLen));if(S.txtLvl)x.push("صعوبة النص: "+ai(S.txtLvl))}
+if(t=="تحليل رسم بياني أو جدول"){if(S.chSrc)x.push(S.chSrc=="سأقدم البيانات بنفسي"?"المعلم سيقدم البيانات؛ اطلبها مني إن لم تكن مرفقة":"استخدم بيانات تعليمية افتراضية واذكر بوضوح أنها افتراضية");if(S.chType)x.push("النوع: "+ai(S.chType))}
+if(t=="تحليل صورة"&&S.imgSrc)x.push(S.imgSrc=="سأرفق الصورة بنفسي"?"المعلم سيرفق الصورة بنفسه؛ اطلبها مني إن لم تكن مرفقة":"اكتب وصفاً نصياً لصورة افتراضية مناسبة");
+if(t=="أسئلة مبنية على سيناريو واقعي"&&S.scn)x.push("مصدر السيناريو: "+ai(S.scn));
+return x.length?l+` (${x.join("؛ ")})`:l};
+const diff=S.diff=="توزيع مخصص"?`سهل: ${dc.e||0}، متوسط: ${dc.m||0}، صعب: ${dc.h||0}`:S.diff=="متدرج من السهل إلى الصعب"?"متدرج: تبدأ الأسئلة سهلة وتزداد صعوبة تدريجياً":S.diff;
+const out=S.output||"ورقة العمل فقط",
+ansL=out=="ورقة العمل فقط"?"ورقة العمل فقط، دون إجابات.":out=="ورقة العمل مع الإجابات"?"ورقة العمل مع الإجابات النموذجية.":"ورقة العمل مع الإجابات النموذجية وتفسير لكل إجابة.";
+const pick=(v,o,k)=>v==k?o:v,qs=(S.qs||[]).filter(q=>q.t&&q.t.trim()),oi=Math.max(0,ORG.indexOf(S.org)),gs=S.secs||[],im=S.introMode||"",own=im.includes("بنفسي"),pts=im.includes("نقاط"),keep=!(S.introEdit||"").startsWith("نعم"),showD=(S.showDiff||"").startsWith("نعم"),om=["الأسئلة فقط","ورقة عمل كاملة","إنشاء ملف جاهز للتنزيل (Word)"].indexOf(S.outMode);
+const orgT=[["- ضع جميع الأسئلة متتابعة بترقيم واحد من 1 إلى العدد الإجمالي دون أي أقسام أو عناوين فرعية."],[`- قسّم الورقة حسب نوع السؤال: قسم واحد فقط لكل نوع${types.length?` (${types.length} أقسام بالضبط)`:""}، ولا يتكرر النوع في أكثر من قسم.`],["- قسّم الأسئلة حسب الموضوع أو المهارة بعدد أقسام معقول، مع الالتزام بأعداد الأنواع ودون تكرار أي سؤال."],["- قسّم الأسئلة حسب مستوى الصعوبة داخلياً، بعناوين محايدة للأقسام لا تذكر كلمات الصعوبة للطلاب ما لم يُطلب ذلك."],[`- عدد الأقسام بالضبط: ${gs.length}، وهي بهذا الترتيب:`,...gs.map((g,i)=>`  القسم ${i+1}: «${(g.t||"").trim()||"عنوان من اختيارك"}» | النوع: ${g.ty||"أنواع مختلفة"} | عدد الأسئلة: ${g.n||0}`)],["- اختر التنظيم الأنسب تربوياً بشرط ألا يتكرر النوع في أقسام متعددة وألا تتجاوز الأعداد المحددة."]][oi];
+const spT=["استخدم مساحة صغيرة","استخدم مساحة متوسطة","استخدم مساحة كبيرة","حدّد المساحة بحسب طبيعة كل سؤال","استخدم مساحة موحدة"];
+const parts=[
+"أنت خبير تربوي ومصمم تعليمي ومتخصص في إعداد أوراق العمل التعليمية، ولديك خبرة في بناء الأسئلة والتقييم التربوي ومراعاة الفروق الفردية.\n\nمهمتك هي إنشاء ورقة عمل تعليمية احترافية بناءً على المعلومات التي يقدمها المعلم.",
+sec("معلومات الصف والمادة",[L("المادة الدراسية",subj),L("الصف الدراسي",S.grade),L("الفئة العمرية",S.age),L("لغة ورقة العمل",lang&&`${lang} (اكتب ورقة العمل بالكامل بهذه اللغة، ومنها العنوان والتعليمات والأسئلة)`),L("الوقت المتوقع للحل",S.time),L("المستوى العام للطلاب",S.level)]),
+sec("الموضوع المحدد",[L("الموضوع",S.topic),L("شرح الموضوع",S.detail),L("معلومات يجب التركيز عليها",S.focus),L("موضوعات ومعلومات يجب تجنبها وعدم التطرق إليها",S.avoid),L("المحتوى التعليمي الذي يجب الاستناد إليه",S.source)]),
+sec("المفاهيم والمصطلحات المطلوبة",[L("المفاهيم الأساسية",S.concepts),L("المصطلحات التي يجب أن تظهر في الورقة",S.terms)]),
+sec("المعرفة السابقة لدى الطلاب",[L("مواضيع درسها الطلاب سابقاً",S.prior),L("مفاهيم يتقنها الطلاب",S.mastered),L("مفاهيم يخلط الطلاب بينها",S.confused),L("أخطاء شائعة وتصورات خاطئة يجب معالجتها",S.misc),L("هدف ورقة العمل",S.purpose)]),
+sec("الأهداف التعليمية",[L("مستويات التفكير المستهدفة (تصنيف بلوم)",S.bloom),L("أهداف أخرى",S.otherGoals)]),
+sec("أنواع الأسئلة وعددها",[S.total?`- العدد الإجمالي للأسئلة: ${S.total} (يجب الالتزام به تماماً)`:null,...types.map(typeLine),types.length?null:"- نوّع أنواع الأسئلة بما يناسب الأهداف",L("مستويات التفكير المطلوبة",S.think),L("تعليمات حول صياغة الأسئلة",S.qNotes)]),
+sec("توزيع الصعوبة",[L("مستوى الصعوبة (يُستخدم في تصميم الأسئلة فقط)",diff),showD?"- أظهر مستوى صعوبة كل سؤال للطلاب بجانب رقمه.":"- ممنوع منعاً باتاً أن تظهر في ورقة الطالب أي عبارة أو رمز عن الصعوبة مثل (سهل) أو (متوسط) أو (صعب) أو (أكثر تحدياً). استخدم مستوى الصعوبة داخلياً لتصميم الأسئلة فقط."]),
+sec("تنظيم ورقة العمل وتقسيم الأسئلة",[...orgT,"- العدد الذي حدده المعلم لكل نوع هو العدد الإجمالي للأسئلة من ذلك النوع في الورقة كلها، وليس عددها في كل قسم. مثال: 3 أسئلة صح أو خطأ تعني ثلاثة أسئلة فقط، وليس ثلاثة أقسام في كل منها ثلاثة أسئلة.","- لا تكرر النوع نفسه في أقسام متعددة دون طلب المعلم، ولا تنشئ أقساماً إضافية من تلقاء نفسك.","- التزم بعدد الأقسام المحدد وبعدد الأسئلة داخل كل قسم، ولا تكرر السؤال نفسه في أكثر من قسم.","- تحقق من العدد الإجمالي للأسئلة قبل تقديم النتيجة."]),
+sec("أسئلة المعلم الخاصة (إلزامية)",qs.length?["- هذه الأسئلة جزء إلزامي من ورقة العمل: أدرجها كلها، ولا تتجاهلها ولا تستبدلها بأسئلة من عندك. وتُحتسب ضمن العدد الإجمالي للأسئلة.",L("مكانها في الورقة",S.qpos||"دع ChatGPT يختار المكان المناسب"),...qs.map((q,i)=>`- سؤال المعلم ${i+1}: ${q.t.trim()}\n  (${q.m=="improve"?"حسّن صياغته دون تغيير معناه":"استخدمه كما كُتب تماماً دون أي تعديل"})`)]:[]),
+sec("الشرح التمهيدي من المعلم",own&&(S.introText||"").trim()?[`- شرح المعلم:\n${S.introText.trim()}`,keep?"- حافظ على نص الشرح كما هو دون تعديل.":"- يمكنك تحسين تنظيم الشرح ولغته فقط دون المساس بمضمونه.",L("مكان الشرح",S.introPos=="قبل أسئلة محددة"?`قبل: ${S.introWhich||"الأسئلة التي تراها مناسبة"}`:S.introPos||"قبل جميع الأسئلة"),"- حافظ على مضمون الشرح، ولا تغيّر الحقائق أو المصطلحات العلمية، ولا تحذف معلومات مهمة، ولا تضف معلومات جديدة غير موجودة فيه.","- اجعل الشرح واضحاً ومناسباً لعمر الطلاب."]:pts&&(S.introPts||[]).length?[L("النقاط الأساسية من المعلم",S.introPts),"- حوّل هذه النقاط إلى شرح منظم وواضح ومناسب لعمر الطلاب، دون تغيير الحقائق أو المصطلحات العلمية ودون إضافة معلومات جديدة غير موجودة فيها.",L("مكان الشرح",S.introPos=="قبل أسئلة محددة"?`قبل: ${S.introWhich||"الأسئلة التي تراها مناسبة"}`:S.introPos||"قبل جميع الأسئلة")]:[]),
+sec("طريقة إخراج النتيجة",[["- قدّم الأسئلة فقط، منظمة ومرتبة كنص.","- لا تضف عنواناً تصميمياً معقداً ولا مقدمة طويلة ولا تعليمات غير ضرورية ولا تنسيقاً مبالغاً فيه.","- أضف فقط التعليمات الضرورية وأماكن الإجابة المناسبة."],["- صمّم ورقة عمل متكاملة تتضمن: عنواناً، واسم الطالب والتاريخ، وتعليمات، وتقسيمات واضحة، والأسئلة، ومساحات للإجابة، وتنسيقاً مناسباً للطباعة."],["- أنشئ ملفاً فعلياً قابلاً للتنزيل، وليس مجرد نص منسق في المحادثة.","- الأولوية لصيغة Word (.docx)، وإذا تعذر ذلك فاستخدم PDF.","- استخدم إمكانات إنشاء الملفات المتاحة لديك وقدّم رابط تنزيل. وإن لم تكن متاحة فأخبرني بذلك صراحة وقدّم الورقة نصاً منسقاً جاهزاً للنسخ إلى Word."]][om]||[]),
+sec("مساحات الإجابة",[L("نمط المساحة",S.spMode),L("المساحة الموحدة",S.spLines),S.spAuto=="لا"?null:"- حدّد مساحة الإجابة تلقائياً بحسب نوع كل سؤال.","- لا تستخدم نقاطاً أو خطوطاً قليلة بشكل عشوائي؛ خصص مساحة حقيقية وكافية للإجابة.","- الأسئلة التي تتطلب تفسيراً أو استنتاجاً أو مقارنة أو تحليلاً أو إجابة مفتوحة تحتاج إلى مساحة أكبر.","- أسئلة الاختيار من متعدد وصح أو خطأ لا تحتاج إلى مساحة كبيرة.","- اجعل المساحات قابلة للاستخدام عند الطباعة والكتابة اليدوية."]),
+sec("التصميم والشكل البصري",(S.dImp||"").startsWith("ليس مهماً")?["- التصميم غير مهم للمعلم: ركّز على جودة الأسئلة والمحتوى ولا تُضيّع الجهد في التنسيق البصري."]:[L("أهمية التصميم",S.dImp),L("نوع الخط",pick(S.font,S.fontOther,"خط آخر")),L("حجم الخط",S.size=="حجم مخصص"?(S.sizeOther?S.sizeOther+" نقطة (pt)":null):S.size),L("لون الخط",pick(S.color,S.colorOther,"لون مخصص")),L("أسلوب الصفحة",pick(S.style,S.styleOther,"تصميم مخصص")),L("تخطيط الصفحة",S.layout),S.font||S.size||S.color||S.style||S.layout?"- التزم حرفياً بخيارات التصميم أعلاه.":null]),
+sec("مراعاة الفروق الفردية",[L("تجانس مستويات الطلاب",S.homog),L("مستويات مختلفة من الأسئلة",S.tiers),L("تلميحات للطلاب الذين يواجهون صعوبة",S.hints),L("أسئلة إثرائية للطلاب المتقدمين",S.enrich),L("تقسيم الورقة إلى مستويات",S.split),L("احتياجات وتحديات إضافية",S.needs),L("ملاحظات",S.dNotes)]),
+sec("شكل ورقة العمل",[L("عنوان مناسب للورقة",S.title),L("تعليمات واضحة للطلاب",S.instr),L("مكان لاسم الطالب والتاريخ",S.nameDate),L("مساحات فارغة للإجابة",S.space),L("جداول",S.tables),L("رسومات أو مخططات",S.visuals),L("سيناريوهات واقعية",S.scen),L("تنسيق مناسب للطباعة",S.print)]),
+sec("الإجابات النموذجية",[`- المطلوب: ${ansL}`,L("الإجابات في صفحة منفصلة",S.sepAns),L("تفسير لكل إجابة",S.expl)]),
+sec("تعليمات إضافية",[L("ما يريد المعلم أن تعرفه",S.extra)]),
+`## ${++n}. التعليمات التربوية الواجب الالتزام بها
+- التزم بموضوع الدرس ولا تخرج عن المحتوى الذي حدده المعلم.
+- لا تفترض أن الطلاب يعرفون معلومات لم يدرسوها.
+- استخدم المصطلحات التي حددها المعلم.
+- راعِ عمر الطلاب وصفهم الدراسي.
+- صُغ أسئلة واضحة، ونوّع فيها، وتجنب التكرار.
+- التزم بعدد الأسئلة وأنواعها ومستوى الصعوبة المطلوب.
+- راعِ الأهداف التعليمية وفق تصنيف بلوم.
+- تأكد من صحة المعلومات والإجابات.
+- لا تخترع مصادر أو بيانات علمية.
+- قدّم ورقة منظمة وقابلة للطباعة.
+- افصل الإجابات عن ورقة الطالب عند طلب ذلك.
+- التزم بأسئلة المعلم الخاصة وبالشرح الذي قدمه وبطريقة الإخراج وبتنسيق الصفحة والخطوط المحددة.
+- لا تُظهر في ورقة الطالب أي ملاحظات تخص المعلم أو تصميم الأسئلة.`,
+`## ${++n}. التعامل مع المعلومات الناقصة
+- إذا كانت هناك معلومة جوهرية ناقصة لا يمكنك إعداد الورقة بدونها (مثل نص أو بيانات أو صورة لم تُرفق)، فاسألني عنها أولاً قبل إعداد الورقة.
+- في النقاط التي طُلب منك فيها اتخاذ القرار، اتخذ قراراً تربوياً مناسباً دون اختراع حقائق عن الطلاب.
+- لا تضع افتراضات غير مبررة.`,
+`## ${++n}. مراجعة الجودة
+قبل عرض الناتج، نفّذ هذه المراجعة وصحّح أي مخالفة قبل التسليم:
+- عدّ جميع الأسئلة وجميع الأقسام، وتحقق أن مجموع الأسئلة صحيح وأن كل قسم يحتوي العدد المطلوب.
+- تأكد من إدراج جميع أسئلة المعلم الخاصة، ومن وجود مساحات إجابة مناسبة، ومن أن التصميم يتبع تعليمات المعلم، ومن عدم ظهور معلومات أو ملاحظات غير مخصصة للطلاب (ومنها مستويات الصعوبة ما لم تُطلب).
+- تأكد كذلك من أنها: تلتزم بالموضوع والمصطلحات المطلوبة، وبعدد الأسئلة وأنواعها وتوزيعها، وبمستوى الصعوبة، وتحقق الأهداف التعليمية، وأن كل إجابة نموذجية صحيحة، وأن لغة الورقة هي ${lang||"المطلوبة"}.
+سلّم ورقة العمل النهائية مباشرة بتنسيق منظم وواضح.`];
+return parts.filter(Boolean).join("\n\n")}
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();draw()};
+const A={
+start(){S={};saved=false;step=0;view="form";ERR=[];save();go()},
+resume(){view="form";go()},
+prev(){ERR=[];if(step==0){view="home";saved=true}else step--;save();go()},
+next(){if(validate(step)){step++;save();go()}else{draw();scrollTo(0,0)}},
+go(t){ERR=[];step=+t.dataset.i;save();go()},
+add(t){const k=t.dataset.k,i=$(`[data-li="${k}"]`),v=i.value.trim();if(!v)return;S[k]=(S[k]||[]);if(!S[k].includes(v))S[k].push(v);save();draw();$(`[data-li="${k}"]`).focus()},
+del(t){S[t.dataset.k].splice(+t.dataset.i,1);save();draw()},
+gen(){for(let i=0;i<STEPS.length;i++){if(!validate(i)){step=i;save();go();return}}ERR=[];PR=build();view="result";go();toast("تم إنشاء البرومبت")},
+async copy(){try{await navigator.clipboard.writeText(PR);toast("تم نسخ البرومبت كاملاً. الصقه الآن في ChatGPT")}catch(e){const t=$("#pr");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}toast(ok?"تم نسخ البرومبت كاملاً. الصقه الآن في ChatGPT":"تعذّر النسخ تلقائياً. حدّد النص ثم انسخه يدوياً")}},
+async dl(){const b=new Blob([PR],{type:"text/plain;charset=utf-8"}),nm="worksheet-prompt.txt";try{if(DL){await DL.save({filename:nm,data:b});toast("تم حفظ الملف")}else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();toast("بدأ تنزيل الملف")}}catch(e){toast(e&&e.code=="declined"?"لم يُحفظ الملف":"تعذّر تنزيل الملف. استخدم زر النسخ بدلاً منه")}},
+edit(){view="form";step=STEPS.length-1;ERR=[];go()},
+qadd(){(S.qs=S.qs||[]).push({t:"",m:"asis"});save();draw()},qdel(t){S.qs.splice(+t.dataset.i,1);save();draw()},qup(t){mv(S.qs,+t.dataset.i,-1)},qdn(t){mv(S.qs,+t.dataset.i,1)},
+sadd(){(S.secs=S.secs||[]).push({t:"",ty:"",n:""});save();draw()},sdel(t){S.secs.splice(+t.dataset.i,1);save();draw()},
+new(t){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="اضغط مرة أخرى لمسح الإجابات";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="إنشاء برومبت جديد"}},4000);return}A.start()}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset&&e.target.dataset.li){e.preventDefault();$(`[data-a="add"][data-k="${e.target.dataset.li}"]`).click()}});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.k&&t.tagName!="SELECT"){S[d.k]=t.value;save()}else if(d.c){(S.counts=S.counts||{})[d.c]=t.value;save();sums()}else if(d.d){(S.dc=S.dc||{})[d.d]=t.value;save();sums()}else if(d.qi!=null){S.qs[+d.qi][d.qf]=t.value;save()}else if(d.si!=null){S.secs[+d.si][d.sf]=t.value;save();sums()}else if(d.li)return;if(d.k=="total")sums()});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(t.tagName=="SELECT"&&d.k)S[d.k]=t.value;else if(d.r)S[d.r]=t.value;else if(d.m){const a=S[d.m]||[];S[d.m]=t.checked?[...a,t.value]:a.filter(x=>x!=t.value)}else if(d.qi!=null||d.si!=null){if(t.tagName!="SELECT")return;(d.qi!=null?S.qs[+d.qi]:S.secs[+d.si])[d.qf||d.sf]=t.value}else return;save();draw()});
+try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+render();
+</script>
+</body>
+</html>
